@@ -1,3 +1,4 @@
+import { StoreProvider } from './context/StoreContext';
 import React from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
@@ -48,6 +49,7 @@ export default function App() {
         <CartProvider>
           <ThemeProvider>
             <BrowserRouter>
+    <StoreProvider>
               <ScreenBar />
               <div className="pt-10 min-h-screen">
                 <Routes>
@@ -58,7 +60,8 @@ export default function App() {
                   <Route path="*" element={<ProjectDetail />} />
                 </Routes>
               </div>
-            </BrowserRouter>
+                </StoreProvider>
+</BrowserRouter>
           </ThemeProvider>
         </CartProvider>
       </AuthProvider>
