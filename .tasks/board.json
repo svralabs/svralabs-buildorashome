@@ -1,0 +1,178 @@
+{
+  "project_name": "svralabs-buildorashome",
+  "architecture_summary": "Modular React SPA. Pages in src/pages/. Shared components in src/components/. CSS modules for scoped styles. React Router v6 for navigation. No state management library (use React context + hooks). API client wrapper in src/api/. Static assets in public/.",
+  "tickets": [
+    {
+      "id": "TASK-001",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create Homepage (src/pages/Home.jsx)",
+      "source_screen": "Homepage",
+      "description": "Convert Stitch Homepage design to React. Include hero section, featured projects carousel, testimonials grid, CTA buttons. Use CSS modules for styling. Responsive layout (mobile, tablet, desktop).",
+      "target_files": [
+        "src/pages/Home.jsx",
+        "src/components/ProjectCard.jsx",
+        "src/styles/Home.module.css"
+      ],
+      "acceptance_criteria": [
+        "Pixel-perfect match to Stitch Homepage design",
+        "Responsive breakpoints: 375px, 768px, 1024px, 1440px",
+        "Carousel auto-scroll with pause on hover",
+        "Testimonials grid 3-column desktop, 2-column tablet, 1-column mobile",
+        "CTA buttons link to correct routes (/projects, /contact)"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-002",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create Projects Listing Page (src/pages/Projects.jsx)",
+      "source_screen": "Projects_List",
+      "description": "Convert Stitch Projects_List design. Filter sidebar (category, price range, location). Project cards grid. Pagination controls. URL reflect filters (e.g., /projects?category=modern&price=50k-100k).",
+      "target_files": [
+        "src/pages/Projects.jsx",
+        "src/components/FilterSidebar.jsx",
+        "src/styles/Projects.module.css"
+      ],
+      "acceptance_criteria": [
+        "Filters update URL query params",
+        "Grid layout: 4-column desktop, 3-column tablet, 2-column mobile",
+        "Pagination controls functional (10 items/page)",
+        "Active filters display as tags with remove option",
+        "Project cards match Stitch design (image, title, metadata, price)"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-003",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create Project Detail Page (src/pages/ProjectDetail.jsx)",
+      "source_screen": "Project_Detail",
+      "description": "Convert Stitch Project_Detail design. Image gallery with thumbnails. Project info (title, description, specs, price). Related projects carousel. Contact form modal.",
+      "target_files": [
+        "src/pages/ProjectDetail.jsx",
+        "src/components/ImageGallery.jsx",
+        "src/styles/ProjectDetail.module.css"
+      ],
+      "acceptance_criteria": [
+        "Image gallery: main image + thumbnail navigation",
+        "Specs table display dynamic data (from mock API)",
+        "Related projects carousel: 4 items visible, scrollable",
+        "Contact form modal: validation (email, phone), submit handler",
+        "URL format: /projects/:id"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-004",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create About Page (src/pages/About.jsx)",
+      "source_screen": "About_Us",
+      "description": "Convert Stitch About_Us design. Team section (photos + bios). Company timeline. Mission/vision statement. Stats counter animation (projects completed, happy clients).",
+      "target_files": [
+        "src/pages/About.jsx",
+        "src/components/TeamMember.jsx",
+        "src/styles/About.module.css"
+      ],
+      "acceptance_criteria": [
+        "Team member cards: hover effect (photo zoom, bio reveal)",
+        "Timeline: vertical layout, responsive (stacked on mobile)",
+        "Stats counter: animate on scroll (start at 0, count up)",
+        "Mission/vision section: parallax background (optional, if performance allows)"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-005",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create Contact Page (src/pages/Contact.jsx)",
+      "source_screen": "Contact_Us",
+      "description": "Convert Stitch Contact_Us design. Contact form (name, email, phone, message, budget dropdown). Office locations map. FAQ accordion. Social media links.",
+      "target_files": [
+        "src/pages/Contact.jsx",
+        "src/styles/Contact.module.css"
+      ],
+      "acceptance_criteria": [
+        "Form validation: required fields, email format, phone format",
+        "Budget dropdown: predefined ranges ($0-$50k, $50k-$100k, etc.)",
+        "Map: Google Maps embed (API key placeholder)",
+        "FAQ accordion: expand/collapse animation",
+        "Form submission: mock API call (success toast)"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-006",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "Create Shared Components Library",
+      "source_screen": "",
+      "description": "Extract reusable components from pages. Button variants (primary, secondary, outline). Header/footer. Modal. Card. Input fields. Ensure consistent styling across app.",
+      "target_files": [
+        "src/components/Button.jsx",
+        "src/components/Header.jsx",
+        "src/components/Footer.jsx",
+        "src/components/Modal.jsx",
+        "src/components/Card.jsx",
+        "src/components/Input.jsx",
+        "src/styles/_variables.css"
+      ],
+      "acceptance_criteria": [
+        "Button: 3 variants, hover/focus states",
+        "Header: sticky, mobile menu toggle",
+        "Footer: 3-column layout (links, newsletter, social)",
+        "Modal: reusable (title, content, actions slots)",
+        "Input: text, email, tel, textarea, select variants",
+        "Design tokens: CSS variables for colors, spacing, typography"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-007",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "API Client Wrapper (src/api/client.js)",
+      "source_screen": "",
+      "description": "Create lightweight API client. Base URL config. Request/response interceptors. Error handling (network errors, 4xx/5xx). Mock data for development (switch via env var).",
+      "target_files": [
+        "src/api/client.js",
+        "src/api/mocks.js"
+      ],
+      "acceptance_criteria": [
+        "GET/POST/PUT/DELETE methods",
+        "Request interceptor: add auth token if exists",
+        "Response interceptor: handle 401 (redirect to login)",
+        "Mock data: toggle with REACT_APP_USE_MOCKS=true",
+        "Error handling: network errors show user-friendly message"
+      ],
+      "status": "DONE"
+    },
+    {
+      "id": "TASK-008",
+      "role": "frontend",
+      "model": "hermes-auto",
+      "title": "App shell, navigation bar, and router wiring (src/App.jsx)",
+      "source_screen": "",
+      "description": "Set up React Router. Route definitions for all pages. Layout component (header + footer + outlet). 404 page. Lazy loading for pages. Scroll restoration.",
+      "target_files": [
+        "src/App.jsx",
+        "src/layouts/MainLayout.jsx",
+        "src/pages/NotFound.jsx"
+      ],
+      "acceptance_criteria": [
+        "Routes: /, /projects, /projects/:id, /about, /contact, * (404)",
+        "Lazy loading: pages load on demand",
+        "Layout: header/footer persist across routes",
+        "Scroll restoration: return to top on route change",
+        "404 page: match app design (header/footer + not found message)"
+      ],
+      "status": "DONE"
+    }
+  ],
+  "status": "IN_PROGRESS",
+  "updated_at": "2026-08-20 10:47:01"
+}

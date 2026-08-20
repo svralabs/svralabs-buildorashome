@@ -1,0 +1,163 @@
+.projectsContainer {
+  display: flex;
+  min-height: 100vh;
+}
+
+.filterSidebar {
+  width: 250px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-right: 1px solid #e9ecef;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 20px;
+}
+
+.filterSection {
+  margin-bottom: 30px;
+}
+
+.filterTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.filterOption {
+  margin-bottom: 10px;
+}
+
+.priceRange {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.priceInput {
+  width: 80px;
+  padding: 5px;
+  margin: 0 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+}
+
+.projectsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1200px) {
+  .projectsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .projectsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .projectsContainer {
+    flex-direction: column;
+  }
+
+  .filterSidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+  }
+
+  .projectsGrid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+.projectCard {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.projectCard:hover {
+  transform: translateY(-5px);
+}
+
+.projectImage {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.projectInfo {
+  padding: 15px;
+}
+
+.projectTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.projectMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #6c757d;
+}
+
+.projectPrice {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.paginationButton {
+  padding: 8px 12px;
+  margin: 0 5px;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.paginationButton.active {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+.activeFilters {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filterTag {
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  background-color: #e9ecef;
+  border-radius: 20px;
+}
+
+.filterTagText {
+  margin-right: 5px;
+}
+
+.removeFilter {
+  cursor: pointer;
+}
